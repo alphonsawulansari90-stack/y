@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif: Ekosistem Kelas X SMA</title>
+    <!-- Tailwind CSS untuk styling modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons untuk ikon yang menarik -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Font Google: Poppins untuk kesan modern dan bersih -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0f172a; /* Slate 900 */
+            overflow: hidden;
+        }
+        /* Memaksa rasio 16:9 pada container utama untuk nuansa presentasi/mockup yang presisi */
+        .aspect-16-9 {
+            aspect-ratio: 16 / 9;
+            max-height: 90vh;
+        }
+        /* Custom scrollbar untuk panel materi agar tetap rapi */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #10b981; /* Emerald 500 */
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #059669; /* Emerald 600 */
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex items-center justify-center p-4 md:p-6 bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 text-slate-100">
+
+    <!-- Container Utama Mockup 16:9 -->
+    <div class="w-full max-w-7xl aspect-16-9 bg-slate-900/80 backdrop-blur-md rounded-2xl border border-slate-800 shadow-2xl flex flex-col overflow-hidden relative">
+        
+        <!-- Header Pembelajaran -->
+        <header class="bg-slate-950/60 border-b border-slate-800 px-6 py-3 flex items-center justify-between z-10">
+            <div class="flex items-center gap-3">
+                <div class="bg-emerald-500/20 p-2 rounded-lg text-emerald-400">
+                    <i data-lucide="leaf" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-md md:text-lg font-bold bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent">
+                        BIO-SPHERE: EKOSISTEM
+                    </h1>
+                    <p class="text-[10px] md:text-xs text-slate-400 font-medium">Biologi Kelas X SMA • Fase E</p>
+                </div>
+            </div>
+            <!-- Status Badge -->
+            <div class="flex items-center gap-3">
+                <span class="px-2.5 py-1 text-[10px] md:text-xs font-semibold bg-emerald-500/10 text-emerald-400 rounded-full border border-emerald-500/20 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Mode Interaktif Aktif
+                </span>
+            </div>
+        </header>
+
+        <!-- Main Body: Terdiri dari Separuh Kiri (Materi/Fitur) & Separuh Kanan (3D/AR Assemblr) -->
+        <main class="flex-1 flex overflow-hidden">
+            
+            <!-- SEPARUH KIRI: Menu Fitur Pembelajaran (Tujuan, Uraian Materi, Evaluasi) -->
+            <section class="w-1/2 flex flex-col border-r border-slate-800/80 bg-slate-900/40 relative">
+                
+                <!-- Navigasi Tab Internal -->
+                <nav class="flex border-b border-slate-800/50 bg-slate-950/20 p-1.5 gap-1.5">
+                    <button onclick="switchTab('tujuan')" id="tab-tujuan" class="flex-1 py-2 px-3 rounded-lg text-xs font-medium transition-all duration-200 flex items-center justify-center gap-2 bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/10">
+                        <i data-lucide="target" class="w-4 h-4"></i>
+                        <span>Tujuan</span>
+                    </button>
+                    <button onclick="switchTab('materi')" id="tab-materi" class="flex-1 py-2 px-3 rounded-lg text-xs font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 flex items-center justify-center gap-2">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <span>Materi</span>
+                    </button>
+                    <button onclick="switchTab('evaluasi')" id="tab-evaluasi" class="flex-1 py-2 px-3 rounded-lg text-xs font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 flex items-center justify-center gap-2">
+                        <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                        <span>Evaluasi</span>
+                    </button>
+                </nav>
+
+                <!-- Konten Tab yang Berganti-ganti -->
+                <div class="flex-1 overflow-y-auto p-5 custom-scrollbar relative">
+                    
+                    <!-- TAB 1: TUJUAN PEMBELAJARAN -->
+                    <div id="content-tujuan" class="space-y-4 tab-content block">
+                        <div class="relative overflow-hidden rounded-xl bg-gradient-to-r from-emerald-500/10 to-teal-500/5 p-4 border border-emerald-500/10">
+                            <h3 class="text-sm font-semibold text-emerald-400 flex items-center gap-2 mb-2">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400"></i>
+                                Capaian Pembelajaran (CP)
+                            </h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Peserta didik mengidentifikasi interaksi antar komponen ekosistem serta memahami aliran energi dan siklus biogeokimia untuk melestarikan keseimbangan lingkungan sekitar.
+                            </p>
+                        </div>
+
+                        <div class="space-y-3 mt-4">
+                            <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Tujuan Spesifik Pembelajaran:</h4>
+                            
+                            <div class="flex gap-3 items-start bg-slate-950/30 p-3 rounded-lg border border-slate-800/50">
+                                <div class="bg-emerald-500/10 text-emerald-400 p-1.5 rounded-md mt-0.5 text-xs font-bold w-6 h-6 flex items-center justify-center">1</div>
+                                <p class="text-xs text-slate-300 leading-relaxed">Menganalisis perbedaan komponen <strong>biotik</strong> (makhluk hidup) dan komponen <strong>abiotik</strong> (benda mati) dalam suatu ekosistem secara mandiri.</p>
+                            </div>
+
+                            <div class="flex gap-3 items-start bg-slate-950/30 p-3 rounded-lg border border-slate-800/50">
+                                <div class="bg-emerald-500/10 text-emerald-400 p-1.5 rounded-md mt-0.5 text-xs font-bold w-6 h-6 flex items-center justify-center">2</div>
+                                <p class="text-xs text-slate-300 leading-relaxed">Menjelaskan pola-pola <strong>interaksi</strong> yang terjadi antar organisme (kompetisi, predasi, simbiosis, netral) menggunakan simulasi 3D.</p>
+                            </div>
+
+                            <div class="flex gap-3 items-start bg-slate-950/30 p-3 rounded-lg border border-slate-800/50">
+                                <div class="bg-emerald-500/10 text-emerald-400 p-1.5 rounded-md mt-0.5 text-xs font-bold w-6 h-6 flex items-center justify-center">3</div>
+                                <p class="text-xs text-slate-300 leading-relaxed">Menyusun rantai makanan dan jaring-jaring makanan serta mendeskripsikan aliran energi dalam tingkatan trofik ekosistem.</p>
+                            </div>
+                        </div>
+
+                        <!-- Petunjuk Simulasi -->
+                        <div class="mt-6 p-3 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex gap-3 items-center">
+                            <i data-lucide="info" class="w-5 h-5 text-indigo-400 shrink-0"></i>
+                            <p class="text-[11px] text-slate-300">
+                                <strong>Petunjuk Belajar:</strong> Baca materi di tab kedua, perhatikan model 3D di sisi kanan, lalu jawab pertanyaan evaluasi pada tab ketiga.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: URAIAN MATERI -->
+                    <div id="content-materi" class="space-y-4 tab-content hidden">
+                        
+                        <!-- Navigasi Sub-Materi Kecil -->
+                        <div class="flex gap-2 mb-4 overflow-x-auto pb-1">
+                            <button onclick="switchSubMateri(1)" id="btn-sub-1" class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">1. Komponen Ekosistem</button>
+                            <button onclick="switchSubMateri(2)" id="btn-sub-2" class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-slate-800 text-slate-400 border border-transparent shrink-0">2. Interaksi Biotik</button>
+                            <button onclick="switchSubMateri(3)" id="btn-sub-3" class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-slate-800 text-slate-400 border border-transparent shrink-0">3. Jaring Makanan</button>
+                        </div>
+
+                        <!-- Sub Materi 1 -->
+                        <div id="sub-materi-1" class="sub-materi-content space-y-3">
+                            <h3 class="text-sm font-bold text-slate-200 border-l-2 border-emerald-400 pl-2">Komponen Biotik & Abiotik</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Ekosistem terbentuk dari hubungan timbal balik antara makhluk hidup dengan lingkungannya. Komponen pembentuk ekosistem dibagi menjadi dua kategori utama:
+                            </p>
+                            <div class="grid grid-cols-2 gap-3 mt-2">
+                                <div class="bg-emerald-950/30 p-3 rounded-lg border border-emerald-500/15">
+                                    <h4 class="text-xs font-bold text-emerald-400 mb-1">A. Komponen Biotik</h4>
+                                    <p class="text-[11px] text-slate-300 mb-2">Seluruh makhluk hidup di dalam ekosistem.</p>
+                                    <ul class="text-[10px] text-slate-400 space-y-1">
+                                        <li>• <strong>Produsen:</strong> Autotrof (tumbuhan hijau)</li>
+                                        <li>• <strong>Konsumen:</strong> Heterotrof (hewan, manusia)</li>
+                                        <li>• <strong>Dekomposer:</strong> Pengurai (bakteri, jamur)</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-blue-950/30 p-3 rounded-lg border border-blue-500/15">
+                                    <h4 class="text-xs font-bold text-blue-400 mb-1">B. Komponen Abiotik</h4>
+                                    <p class="text-[11px] text-slate-300 mb-2">Fisik dan kimia penunjang kelangsungan hidup.</p>
+                                    <ul class="text-[10px] text-slate-400 space-y-1">
+                                        <li>• Cahaya Matahari & Suhu</li>
+                                        <li>• Air & Kelembapan</li>
+                                        <li>• Tanah, Udara, & pH</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-400 italic">Eksplorasi model 3D di sebelah kanan untuk melihat habitat biotik dan kondisi abiotik secara real-time.</p>
+                        </div>
+
+                        <!-- Sub Materi 2 -->
+                        <div id="sub-materi-2" class="sub-materi-content hidden space-y-3">
+                            <h3 class="text-sm font-bold text-slate-200 border-l-2 border-emerald-400 pl-2">Pola-Pola Interaksi dalam Ekosistem</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Organisme tidak dapat hidup sendiri. Mereka berinteraksi dengan cara-cara yang khas demi bertahan hidup:
+                            </p>
+                            <div class="space-y-2">
+                                <div class="bg-slate-950/40 p-2.5 rounded border border-slate-800">
+                                    <span class="text-xs font-bold text-emerald-400">1. Simbiosis</span>
+                                    <p class="text-[11px] text-slate-300 mt-0.5">Hubungan erat antara dua spesies berbeda (Mutualisme (+/+), Parasitisme (+/-), Komensalisme (+/0)).</p>
+                                </div>
+                                <div class="bg-slate-950/40 p-2.5 rounded border border-slate-800">
+                                    <span class="text-xs font-bold text-amber-400">2. Predasi & Kompetisi</span>
+                                    <p class="text-[11px] text-slate-300 mt-0.5">Predasi (interaksi mangsa-pemangsa) dan Kompetisi (perebutan sumber daya terbatas seperti makanan, air, atau wilayah kerja).</p>
+                                </div>
+                                <div class="bg-slate-950/40 p-2.5 rounded border border-slate-800">
+                                    <span class="text-xs font-bold text-sky-400">3. Netralisme</span>
+                                    <p class="text-[11px] text-slate-300 mt-0.5">Hubungan antar makhluk hidup yang tinggal bersama namun tidak saling mempengaruhi secara langsung (misal: kambing dan burung hantu).</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sub Materi 3 -->
+                        <div id="sub-materi-3" class="sub-materi-content hidden space-y-3">
+                            <h3 class="text-sm font-bold text-slate-200 border-l-2 border-emerald-400 pl-2">Aliran Energi & Tingkatan Trofik</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Energi matahari masuk ke dunia kehidupan melalui produsen. Proses pemindahan energi ini digambarkan dalam:
+                            </p>
+                            <div class="bg-slate-950/50 p-3 rounded-lg border border-slate-800 space-y-3">
+                                <div>
+                                    <h4 class="text-xs font-semibold text-emerald-400 flex items-center gap-1.5">
+                                        <i data-lucide="git-commit" class="w-3.5 h-3.5"></i> Rantai Makanan
+                                    </h4>
+                                    <p class="text-[11px] text-slate-300 mt-0.5">Peristiwa makan dan dimakan dengan urutan searah: <br><span class="text-slate-400">Padi → Belalang → Katak → Ular → Elang</span>.</p>
+                                </div>
+                                <div class="border-t border-slate-800/60 pt-2">
+                                    <h4 class="text-xs font-semibold text-emerald-400 flex items-center gap-1.5">
+                                        <i data-lucide="git-branch" class="w-3.5 h-3.5"></i> Jaring-Jaring Makanan
+                                    </h4>
+                                    <p class="text-[11px] text-slate-300 mt-0.5">Kumpulan dari berbagai rantai makanan yang saling berhubungan dan tumpang tindih dalam satu ekosistem kompleks.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: EVALUASI (10 Soal Pilihan Ganda, 5 Opsi) -->
+                    <div id="content-evaluasi" class="space-y-4 tab-content hidden">
+                        <!-- State Sebelum/Sesudah Ujian -->
+                        <div id="quiz-intro" class="text-center py-6 space-y-3">
+                            <div class="mx-auto bg-emerald-500/10 text-emerald-400 w-12 h-12 rounded-full flex items-center justify-center">
+                                <i data-lucide="file-text" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-200">Evaluasi Pemahaman Ekosistem</h3>
+                                <p class="text-xs text-slate-400 mt-1 max-w-sm mx-auto">Selesaikan 10 soal pilihan ganda berikut untuk menguji pemahaman Anda setelah mempelajari modul dan simulasi 3D.</p>
+                            </div>
+                            <button onclick="startQuiz()" class="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500 text-slate-950 rounded-lg text-xs font-bold hover:bg-emerald-400 transition-all shadow-lg shadow-emerald-500/20 mt-2">
+                                <i data-lucide="play" class="w-4 h-4 fill-current"></i> Mulai Kuis Sekarang
+                            </button>
+                        </div>
+
+                        <!-- Panel Kuis Aktif -->
+                        <div id="quiz-container" class="hidden space-y-4">
+                            <!-- Progress & Timer -->
+                            <div class="flex items-center justify-between text-xs text-slate-400 bg-slate-950/40 px-3 py-2 rounded-lg border border-slate-800/60">
+                                <span class="font-medium text-emerald-400">Soal <span id="current-question-num">1</span> dari 10</span>
+                                <div class="flex items-center gap-1">
+                                    <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-400"></i>
+                                    <span id="quiz-timer" class="font-mono text-amber-400">00:00</span>
+                                </div>
+                            </div>
+
+                            <!-- Progress Bar -->
+                            <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                <div id="quiz-progress-bar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 10%;"></div>
+                            </div>
+
+                            <!-- Pertanyaan -->
+                            <div class="bg-slate-950/20 p-3.5 rounded-xl border border-slate-800/80">
+                                <p id="question-text" class="text-xs font-medium text-slate-200 leading-relaxed">Pertanyaan loading...</p>
+                            </div>
+
+                            <!-- Opsi Pilihan Jawaban (A, B, C, D, E) -->
+                            <div class="space-y-2" id="options-container">
+                                <!-- Generated by JS -->
+                            </div>
+
+                            <!-- Tombol Aksi Kuis -->
+                            <div class="flex justify-between items-center pt-2">
+                                <button id="btn-prev" onclick="prevQuestion()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs font-semibold flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i> Sebelumnya
+                                </button>
+                                <button id="btn-next" onclick="nextQuestion()" class="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded text-xs font-bold flex items-center gap-1">
+                                    <span>Selanjutnya</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Hasil Ujian -->
+                        <div id="quiz-result" class="hidden text-center py-6 space-y-4">
+                            <div class="mx-auto w-20 h-20 rounded-full flex items-center justify-center relative">
+                                <canvas id="score-chart" class="absolute inset-0 w-full h-full"></canvas>
+                                <div class="absolute inset-2 bg-slate-900 rounded-full flex flex-col items-center justify-center">
+                                    <span id="result-score" class="text-xl font-extrabold text-emerald-400">0</span>
+                                    <span class="text-[8px] text-slate-400 uppercase font-semibold">Skor Akhir</span>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-200" id="result-title">Hasil Luar Biasa!</h3>
+                                <p class="text-xs text-slate-400 mt-1" id="result-desc">Anda memahami interaksi ekosistem dengan sangat baik.</p>
+                            </div>
+
+                            <div class="bg-slate-950/40 p-3 rounded-lg border border-slate-800/80 max-w-xs mx-auto grid grid-cols-2 gap-2 text-left">
+                                <div class="text-[11px] text-slate-400">Jawaban Benar: <span id="correct-count" class="font-bold text-emerald-400">0</span></div>
+                                <div class="text-[11px] text-slate-400">Salah/Kosong: <span id="wrong-count" class="font-bold text-rose-400">0</span></div>
+                                <div class="text-[11px] text-slate-400">Durasi: <span id="time-spent" class="font-bold text-slate-200">00:00</span></div>
+                                <div class="text-[11px] text-slate-400">Status kelulusan: <span id="pass-status" class="font-bold">LULUS</span></div>
+                            </div>
+
+                            <div class="flex gap-2 justify-center">
+                                <button onclick="resetQuiz()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs font-semibold flex items-center gap-1.5">
+                                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Ulangi Tes
+                                </button>
+                                <button onclick="switchTab('materi')" class="px-3 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded text-xs font-bold flex items-center gap-1.5">
+                                    <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Tinjau Materi
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Footer Separuh Kiri -->
+                <footer class="bg-slate-950/40 border-t border-slate-800/80 px-4 py-2 flex items-center justify-between text-[10px] text-slate-400">
+                    <span>Kemendikbudristek • Kurikulum Merdeka</span>
+                    <span class="font-semibold text-emerald-500">Fase E SMA Kelas X</span>
+                </footer>
+            </section>
+
+            <!-- SEPARUH KANAN: Fitur Simulasi Ekosistem 3D / AR (Full Space - Embed Assemblr Edu) -->
+            <section class="w-1/2 h-full relative bg-slate-950 flex flex-col">
+                <!-- Status Bar Assemblr -->
+                <div class="absolute top-3 left-3 z-20 bg-slate-950/90 border border-slate-800 text-slate-300 text-[10px] py-1.5 px-3 rounded-lg flex items-center gap-2 shadow-lg backdrop-blur-sm">
+                    <span class="w-2 h-2 rounded-full bg-indigo-500 animate-ping"></span>
+                    <i data-lucide="layers" class="w-3.5 h-3.5 text-indigo-400"></i>
+                    <span>Assemblr Edu 3D Viewer</span>
+                </div>
+
+                <!-- Petunjuk Interaksi Hover -->
+                <div class="absolute bottom-3 right-3 z-20 bg-slate-950/80 border border-slate-800/50 text-slate-400 text-[9px] py-1 px-2.5 rounded flex items-center gap-1.5 backdrop-blur-xs pointer-events-none">
+                    <i data-lucide="move" class="w-3 h-3 text-emerald-400"></i>
+                    <span>Tahan klik kiri untuk memutar model 3D</span>
+                </div>
+
+                <!-- Container Utama Penampung Iframe -->
+                <div class="flex-1 w-full h-full relative">
+                    <!-- Loading State untuk Iframe -->
+                    <div id="iframe-loader" class="absolute inset-0 bg-slate-950 flex flex-col items-center justify-center gap-3 z-10">
+                        <div class="w-10 h-10 border-4 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin"></div>
+                        <p class="text-xs text-slate-400">Menghubungkan ke server Assemblr Edu...</p>
+                    </div>
+
+                    <!-- Iframe Assemblr Edu -->
+                    <iframe 
+                        id="assemblr-iframe"
+                        src="https://viewer.assemblrworld.com/Embed/-a9Hju7EuYHkfibEQxTz" 
+                        class="w-full h-full border-0"
+                        allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                        allowFullScreen
+                        onload="hideIframeLoader()">
+                    </iframe>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Script Logika Pembelajaran & Kuis Interaktif -->
+    <script>
+        // Inisialisasi Ikon Lucide saat DOM dimuat
+        document.addEventListener("DOMContentLoaded", () => {
+            lucide.createIcons();
+            // Start timer background
+            setInterval(updateGlobalTimer, 1000);
+        });
+
+        // Hide Loading Frame ketika load selesai
+        function hideIframeLoader() {
+            document.getElementById('iframe-loader').style.display = 'none';
+        }
+
+        // Navigasi Tab Utama (Tujuan, Materi, Evaluasi)
+        function switchTab(tabId) {
+            // Sembunyikan semua tab content
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('block');
+            });
+
+            // Tampilkan tab terpilih
+            const targetContent = document.getElementById(`content-${tabId}`);
+            targetContent.classList.remove('hidden');
+            targetContent.classList.add('block');
+
+            // Atur style tombol tab
+            const tabs = ['tujuan', 'materi', 'evaluasi'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tabId) {
+                    btn.className = "flex-1 py-2 px-3 rounded-lg text-xs font-medium transition-all duration-200 flex items-center justify-center gap-2 bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/10";
+                } else {
+                    btn.className = "flex-1 py-2 px-3 rounded-lg text-xs font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 flex items-center justify-center gap-2";
+                }
+            });
+        }
+
+        // Navigasi Sub-Materi Kecil di Tab Materi
+        function switchSubMateri(subId) {
+            const contents = document.querySelectorAll('.sub-materi-content');
+            contents.forEach(content => content.classList.add('hidden'));
+
+            document.getElementById(`sub-materi-${subId}`).classList.remove('hidden');
+
+            for (let i = 1; i <= 3; i++) {
+                const btn = document.getElementById(`btn-sub-${i}`);
+                if (i === subId) {
+                    btn.className = "text-[11px] font-semibold px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0";
+                } else {
+                    btn.className = "text-[11px] font-semibold px-3 py-1.5 rounded-full bg-slate-800 text-slate-400 border border-transparent shrink-0";
+                }
+            }
+        }
+
+        // ================= BANK SOAL EVALUASI (10 Soal Pilihan Ganda, 5 Opsi) =================
+        const questions = [
+            {
+                q: "Manakah di bawah ini yang dikelompokkan sebagai komponen abiotik penyusun lingkungan hidup?",
+                options: [
+                    "Bakteri pengurai, jamur, dan cacing tanah",
+                    "Tanaman padi, belalang, dan burung pipit",
+                    "Suhu udara, intensitas cahaya matahari, dan kelembapan tanah",
+                    "Alga hijau, zooplankton, dan ikan hias",
+                    "Fungi, protozoa, dan virus air"
+                ],
+                correct: 2 // Opsi ke-3 (Indeks 2)
+            },
+            {
+                q: "Hubungan simbiosis mutualisme ditunjukkan oleh interaksi antara...",
+                options: [
+                    "Benalu yang menempel pada ranting pohon mangga",
+                    "Kutu rambut yang hidup di kulit kepala manusia",
+                    "Tanaman anggrek yang tumbuh menempel pada batang pohon randu",
+                    "Lebah madu yang menghisap nektar bunga matahari",
+                    "Harimau yang memburu rusa di padang rumput"
+                ],
+                correct: 3 // Opsi ke-4
+            },
+            {
+                q: "Dalam rantai makanan, posisi organisme yang mampu mengubah energi matahari langsung menjadi energi kimia (makanan) disebut...",
+                options: [
+                    "Konsumen tingkat I",
+                    "Dekomposer atau pengurai",
+                    "Detritivor",
+                    "Produsen (Autotrof)",
+                    "Konsumen Puncak"
+                ],
+                correct: 3
+            },
+            {
+                q: "Jika populasi ular sawah menurun drastis akibat diburu oleh manusia, dampak langsung yang kemungkinan besar terjadi pada ekosistem sawah adalah...",
+                options: [
+                    "Populasi padi akan meningkat drastis",
+                    "Populasi katak dan tikus sawah akan meledak jumlahnya",
+                    "Populasi burung elang sebagai predator puncak akan bertambah melimpah",
+                    "Tanah sawah menjadi semakin subur karena dekomposisi cepat",
+                    "Produktivitas tanaman jagung menurun drastis"
+                ],
+                correct: 1
+            },
+            {
+                q: "Pernyataan yang paling tepat mendeskripsikan pengertian jaring-jaring makanan adalah...",
+                options: [
+                    "Hubungan makan memakan searah yang membentuk garis lurus",
+                    "Diagram piramida yang menggambarkan berat kering makhluk hidup",
+                    "Kumpulan dari beberapa rantai makanan yang saling berhubungan dan tumpang tindih",
+                    "Proses perpindahan materi organik dari tanah kembali ke atmosfer",
+                    "Siklus perputaran senyawa kimia sulfur dan nitrogen di tanah"
+                ],
+                correct: 2
+            },
+            {
+                q: "Komponen pengurai (dekomposer) memiliki peranan yang sangat penting dalam keberlangsungan ekosistem karena berfungsi untuk...",
+                options: [
+                    "Mengubah energi cahaya menjadi zat organik glukosa",
+                    "Memangsa organisme herbivora agar rantai makanan tetap seimbang",
+                    "Menguraikan materi organik sisa organisme mati menjadi nutrisi anorganik tanah",
+                    "Membantu proses polinasi atau penyerbukan bunga liar",
+                    "Menyaring paparan sinar UV matahari yang terlalu berlebih"
+                ],
+                correct: 2
+            },
+            {
+                q: "Interaksi kompetisi intraspesifik dapat diamati pada contoh di bawah ini, yaitu...",
+                options: [
+                    "Dua ekor singa jantan memperebutkan wilayah kekuasaan dan pasangan di padang sabana",
+                    "Kambing dan sapi yang memakan rumput di padang rumput yang sama",
+                    "Ikan hiu dan ikan remora berenang berdampingan di lautan",
+                    "Singa dan hyena berebut bangkai zebra sisa makanan",
+                    "Kucing rumah memangsa tikus dapur di malam hari"
+                ],
+                correct: 0
+            },
+            {
+                q: "Manakah yang merupakan urutan tingkatan trofik dalam piramida ekologi dari tingkat paling dasar ke paling atas?",
+                options: [
+                    "Konsumen I → Produsen → Konsumen II → Konsumen III",
+                    "Produsen → Konsumen I → Konsumen II → Konsumen III",
+                    "Dekomposer → Produsen → Konsumen Puncak → Detritivor",
+                    "Konsumen III → Konsumen II → Konsumen I → Produsen",
+                    "Abiotik → Biotik → Produsen → Konsumen"
+                ],
+                correct: 1
+            },
+            {
+                q: "Suhu, air, garam mineral, dan kelembapan merupakan contoh kondisi yang membatasi sebaran makhluk hidup. Bidang ilmu biologi yang mempelajari hubungan timbal balik ini disebut...",
+                options: [
+                    "Taksonomi",
+                    "Evolusi",
+                    "Ekologi",
+                    "Sitologi",
+                    "Embriologi"
+                ],
+                correct: 2
+            },
+            {
+                q: "Tumbuhan bernapas mengambil oksigen dan melepaskan karbon dioksida ke udara. Hubungan timbal balik ini membuktikan adanya hubungan...",
+                options: [
+                    "Antara komponen biotik dengan biotik lainnya",
+                    "Antara komponen abiotik dengan sesama komponen abiotik",
+                    "Antara komponen biotik dengan komponen abiotik",
+                    "Hanya terjadi pada tingkatan organisme puncak saja",
+                    "Aliran energi mutlak tanpa siklus materi"
+                ],
+                correct: 2
+            }
+        ];
+
+        // State Kuis
+        let currentQuestionIdx = 0;
+        let userAnswers = Array(10).fill(null);
+        let quizTime = 0;
+        let quizInterval = null;
+
+        // Mulai Kuis
+        function startQuiz() {
+            document.getElementById('quiz-intro').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            
+            currentQuestionIdx = 0;
+            userAnswers = Array(10).fill(null);
+            quizTime = 0;
+            
+            // Start Timer Kuis
+            if(quizInterval) clearInterval(quizInterval);
+            quizInterval = setInterval(() => {
+                quizTime++;
+                const mins = String(Math.floor(quizTime / 60)).padStart(2, '0');
+                const secs = String(quizTime % 60).padStart(2, '0');
+                document.getElementById('quiz-timer').innerText = `${mins}:${secs}`;
+            }, 1000);
+
+            showQuestion(currentQuestionIdx);
+        }
+
+        // Tampilkan Pertanyaan dan Opsi
+        function showQuestion(index) {
+            document.getElementById('current-question-num').innerText = index + 1;
+            document.getElementById('question-text').innerText = questions[index].q;
+            
+            // Update progress bar
+            const percent = ((index + 1) / 10) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${percent}%`;
+
+            // Render Opsi
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            const alphabet = ['A', 'B', 'C', 'D', 'E'];
+            
+            questions[index].options.forEach((opt, oIdx) => {
+                const isSelected = userAnswers[index] === oIdx;
+                
+                const optButton = document.createElement('button');
+                optButton.className = `w-full text-left p-3 rounded-lg text-xs transition-all flex items-start gap-3 border ${
+                    isSelected 
+                    ? 'bg-emerald-500/15 border-emerald-500 text-emerald-200 font-medium' 
+                    : 'bg-slate-950/40 border-slate-800/80 hover:border-slate-700 hover:bg-slate-800/40 text-slate-300'
+                }`;
+                optButton.onclick = () => selectOption(index, oIdx);
+
+                const badge = document.createElement('span');
+                badge.className = `w-5 h-5 rounded-md flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5 ${
+                    isSelected ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-400'
+                }`;
+                badge.innerText = alphabet[oIdx];
+
+                const textSpan = document.createElement('span');
+                textSpan.className = "leading-relaxed";
+                textSpan.innerText = opt;
+
+                optButton.appendChild(badge);
+                optButton.appendChild(textSpan);
+                container.appendChild(optButton);
+            });
+
+            // Update disabled state tombol navigasi kuis
+            document.getElementById('btn-prev').disabled = index === 0;
+            
+            const nextBtn = document.getElementById('btn-next');
+            if (index === 9) {
+                nextBtn.innerHTML = `<span>Selesai</span> <i data-lucide="check" class="w-4 h-4"></i>`;
+                nextBtn.className = "px-4 py-1.5 bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 rounded text-xs font-bold flex items-center gap-1 shadow-lg shadow-emerald-500/10";
+            } else {
+                nextBtn.innerHTML = `<span>Selanjutnya</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>`;
+                nextBtn.className = "px-3 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded text-xs font-bold flex items-center gap-1";
+            }
+            lucide.createIcons();
+        }
+
+        // Simpan Opsi Terpilih
+        function selectOption(qIdx, oIdx) {
+            userAnswers[qIdx] = oIdx;
+            showQuestion(qIdx);
+        }
+
+        // Navigasi Back
+        function prevQuestion() {
+            if (currentQuestionIdx > 0) {
+                currentQuestionIdx--;
+                showQuestion(currentQuestionIdx);
+            }
+        }
+
+        // Navigasi Next / Selesai
+        function nextQuestion() {
+            if (currentQuestionIdx < 9) {
+                currentQuestionIdx++;
+                showQuestion(currentQuestionIdx);
+            } else {
+                finishQuiz();
+            }
+        }
+
+        // Selesai Kuis & Hitung Skor
+        function finishQuiz() {
+            clearInterval(quizInterval);
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+
+            let score = 0;
+            let corrects = 0;
+            let wrongs = 0;
+
+            questions.forEach((q, idx) => {
+                if (userAnswers[idx] === q.correct) {
+                    corrects++;
+                } else {
+                    wrongs++;
+                }
+            });
+
+            score = corrects * 10;
+
+            // Update UI hasil kuis
+            document.getElementById('result-score').innerText = score;
+            document.getElementById('correct-count').innerText = corrects;
+            document.getElementById('wrong-count').innerText = wrongs;
+            
+            // Format durasi kuis
+            const mins = String(Math.floor(quizTime / 60)).padStart(2, '0');
+            const secs = String(quizTime % 60).padStart(2, '0');
+            document.getElementById('time-spent').innerText = `${mins}:${secs}`;
+
+            // Threshold Lulus (Kriteria Ketercapaian Tujuan Pembelajaran - KKTP)
+            const passStatus = document.getElementById('pass-status');
+            const resultTitle = document.getElementById('result-title');
+            const resultDesc = document.getElementById('result-desc');
+
+            if (score >= 70) {
+                passStatus.innerText = "LULUS";
+                passStatus.className = "font-bold text-emerald-400";
+                resultTitle.innerText = "Hasil Luar Biasa! 🎉";
+                resultDesc.innerText = "Kriteria Ketercapaian Tujuan Pembelajaran (KKTP) telah tercapai dengan sangat baik.";
+            } else {
+                passStatus.innerText = "BELUM LULUS";
+                passStatus.className = "font-bold text-rose-400";
+                resultTitle.innerText = "Mari Coba Lagi! 💪";
+                resultDesc.innerText = "Jangan berkecil hati. Pelajari kembali ringkasan materi di tab sebelah kiri dan amati lagi model 3D.";
+            }
+
+            // Gambar Canvas Mini Donut Chart
+            drawScoreChart(corrects, wrongs);
+            lucide.createIcons();
+        }
+
+        // Gambar Donut Chart Sederhana di Canvas
+        function drawScoreChart(correct, wrong) {
+            const canvas = document.getElementById('score-chart');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 160;
+            canvas.height = 160;
+
+            const total = 10;
+            const correctAngle = (correct / total) * 2 * Math.PI;
+            const wrongAngle = (wrong / total) * 2 * Math.PI;
+
+            ctx.clearRect(0, 0, 160, 160);
+
+            // Set Center & Radius
+            const cx = 80;
+            const cy = 80;
+            const radius = 65;
+            const thickness = 10;
+
+            // Gambar slice Hijau (Benar)
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, -Math.PI / 2, -Math.PI / 2 + correctAngle);
+            ctx.strokeStyle = '#10b981'; // Emerald 500
+            ctx.lineWidth = thickness;
+            ctx.stroke();
+
+            // Gambar slice Merah (Salah)
+            if (wrong > 0) {
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, -Math.PI / 2 + correctAngle, -Math.PI / 2 + correctAngle + wrongAngle);
+                ctx.strokeStyle = '#f43f5e'; // Rose 500
+                ctx.lineWidth = thickness;
+                ctx.stroke();
+            }
+        }
+
+        // Reset state kuis untuk ulangi tes
+        function resetQuiz() {
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-intro').classList.remove('hidden');
+        }
+
+        // Global Timer hanya untuk dekorasi dinamis
+        let globalSeconds = 0;
+        function updateGlobalTimer() {
+            globalSeconds++;
+        }
+    </script>
+</body>
+</html>
